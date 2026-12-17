@@ -1,0 +1,6 @@
+# Copia como key.properties y sustituye ambas contrasenas.
+# Nunca subas key.properties ni viajamx-upload.jks a GitHub.
+storePassword=TU_CONTRASENA_DEL_ALMACEN
+keyPassword=TU_CONTRASENA_DE_LA_CLAVE
+keyAlias=viajamx
+storeFile=viajamx-upload.jks
