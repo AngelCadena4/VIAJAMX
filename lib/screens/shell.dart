@@ -38,15 +38,14 @@ class _MainShellState extends State<MainShell> {
   void openDetail(Destination d, [String? tag]) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder:
-            (ctx) => DestinationScreen(
-              destination: d,
-              heroTag: tag,
-              onPlan: () {
-                Navigator.of(ctx).pop();
-                openPlanner(d.id);
-              },
-            ),
+        builder: (ctx) => DestinationScreen(
+          destination: d,
+          heroTag: tag,
+          onPlan: () {
+            Navigator.of(ctx).pop();
+            openPlanner(d.id);
+          },
+        ),
       ),
     );
   }

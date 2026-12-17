@@ -119,9 +119,9 @@ const categories = [
   'Cultura',
 ];
 Destination destinationById(String id) => destinations.firstWhere(
-  (d) => d.id == id,
-  orElse: () => destinations.first,
-);
+      (d) => d.id == id,
+      orElse: () => destinations.first,
+    );
 String normalized(String value) {
   const from = 'áéíóúüñ';
   const to = 'aeiouun';

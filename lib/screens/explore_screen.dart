@@ -52,44 +52,42 @@ class _ExploreScreenState extends State<ExploreScreen> {
             decoration: InputDecoration(
               hintText: 'Destino, estado o categoría',
               prefixIcon: const Icon(Icons.search),
-              suffixIcon:
-                  search.text.isNotEmpty
-                      ? IconButton(
-                        onPressed: () => setState(() => search.clear()),
-                        icon: const Icon(Icons.close),
-                        tooltip: 'Borrar búsqueda',
-                      )
-                      : null,
+              suffixIcon: search.text.isNotEmpty
+                  ? IconButton(
+                      onPressed: () => setState(() => search.clear()),
+                      icon: const Icon(Icons.close),
+                      tooltip: 'Borrar búsqueda',
+                    )
+                  : null,
             ),
           ),
           const SizedBox(height: 14),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              children:
-                  categories
-                      .map(
-                        (c) => Padding(
-                          padding: const EdgeInsets.only(right: 7),
-                          child: ChoiceChip(
-                            label: Text(c),
-                            avatar: Icon(
-                              categoryIcon(c),
-                              size: 17,
-                              color: category == c ? Colors.white : teal,
-                            ),
-                            selected: category == c,
-                            selectedColor: teal,
-                            labelStyle: TextStyle(
-                              color: category == c ? Colors.white : ink,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            showCheckmark: false,
-                            onSelected: (_) => setState(() => category = c),
-                          ),
+              children: categories
+                  .map(
+                    (c) => Padding(
+                      padding: const EdgeInsets.only(right: 7),
+                      child: ChoiceChip(
+                        label: Text(c),
+                        avatar: Icon(
+                          categoryIcon(c),
+                          size: 17,
+                          color: category == c ? Colors.white : teal,
                         ),
-                      )
-                      .toList(),
+                        selected: category == c,
+                        selectedColor: teal,
+                        labelStyle: TextStyle(
+                          color: category == c ? Colors.white : ink,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        showCheckmark: false,
+                        onSelected: (_) => setState(() => category = c),
+                      ),
+                    ),
+                  )
+                  .toList(),
             ),
           ),
           const SizedBox(height: 20),
@@ -104,34 +102,32 @@ class _ExploreScreenState extends State<ExploreScreen> {
               title: 'No encontramos destinos',
               message: 'Intenta con otra palabra o categoría.',
               action: 'Limpiar filtros',
-              onTap:
-                  () => setState(() {
-                    search.clear();
-                    category = 'Todos';
-                  }),
+              onTap: () => setState(() {
+                search.clear();
+                category = 'Todos';
+              }),
             )
           else
             LayoutBuilder(
-              builder:
-                  (context, c) => GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: c.maxWidth > 650 ? 3 : 2,
-                      crossAxisSpacing: 12,
-                      mainAxisSpacing: 13,
-                      childAspectRatio: .83,
-                    ),
-                    itemCount: results.length,
-                    itemBuilder: (context, i) {
-                      final d = results[i];
-                      return DestinationCard(
-                        destination: d,
-                        heroTag: 'explore-${d.id}',
-                        onTap: () => widget.onDetail(d, 'explore-${d.id}'),
-                      );
-                    },
-                  ),
+              builder: (context, c) => GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: c.maxWidth > 650 ? 3 : 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 13,
+                  childAspectRatio: .83,
+                ),
+                itemCount: results.length,
+                itemBuilder: (context, i) {
+                  final d = results[i];
+                  return DestinationCard(
+                    destination: d,
+                    heroTag: 'explore-${d.id}',
+                    onTap: () => widget.onDetail(d, 'explore-${d.id}'),
+                  );
+                },
+              ),
             ),
         ],
       ),

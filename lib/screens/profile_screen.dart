@@ -12,37 +12,35 @@ class ProfileScreen extends StatelessWidget {
     final controller = TextEditingController(text: app.account!.name);
     final name = await showDialog<String>(
       context: context,
-      builder:
-          (ctx) => AlertDialog(
-            title: const Text('Editar nombre'),
-            content: Form(
-              key: form,
-              child: TextFormField(
-                controller: controller,
-                autofocus: true,
-                textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(labelText: 'Nombre'),
-                validator:
-                    (v) =>
-                        (v ?? '').trim().length < 2
-                            ? 'Escribe un nombre válido.'
-                            : null,
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancelar'),
-              ),
-              FilledButton(
-                onPressed: () {
-                  if (form.currentState!.validate())
-                    Navigator.pop(ctx, controller.text.trim());
-                },
-                child: const Text('Guardar'),
-              ),
-            ],
+      builder: (ctx) => AlertDialog(
+        title: const Text('Editar nombre'),
+        content: Form(
+          key: form,
+          child: TextFormField(
+            controller: controller,
+            autofocus: true,
+            textCapitalization: TextCapitalization.words,
+            decoration: const InputDecoration(labelText: 'Nombre'),
+            validator: (v) => (v ?? '').trim().length < 2
+                ? 'Escribe un nombre válido.'
+                : null,
           ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (form.currentState!.validate()) {
+                Navigator.pop(ctx, controller.text.trim());
+              }
+            },
+            child: const Text('Guardar'),
+          ),
+        ],
+      ),
     );
     // Dialog route keeps the text field alive for its closing animation.
     Future.delayed(const Duration(milliseconds: 400), controller.dispose);
@@ -51,8 +49,9 @@ class ProfileScreen extends StatelessWidget {
         await app.updateName(name);
         if (context.mounted) feedback(context, 'Nombre actualizado.');
       } catch (_) {
-        if (context.mounted)
+        if (context.mounted) {
           feedback(context, 'No se pudo actualizar el perfil.');
+        }
       }
     }
   }
@@ -61,41 +60,41 @@ class ProfileScreen extends StatelessWidget {
     final app = context.read<AppState>();
     final selection = await showModalBottomSheet<String>(
       context: context,
-      builder:
-          (ctx) => SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ListTile(
-                    leading: const Icon(
-                      Icons.photo_library_outlined,
-                      color: teal,
-                    ),
-                    title: const Text('Seleccionar de la galería'),
-                    onTap: () => Navigator.pop(ctx, 'gallery'),
-                  ),
-                  if (app.account?.photo != null)
-                    ListTile(
-                      leading: const Icon(
-                        Icons.delete_outline,
-                        color: Colors.red,
-                      ),
-                      title: const Text('Eliminar foto'),
-                      onTap: () => Navigator.pop(ctx, 'remove'),
-                    ),
-                ],
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: const Icon(
+                  Icons.photo_library_outlined,
+                  color: teal,
+                ),
+                title: const Text('Seleccionar de la galería'),
+                onTap: () => Navigator.pop(ctx, 'gallery'),
               ),
-            ),
+              if (app.account?.photo != null)
+                ListTile(
+                  leading: const Icon(
+                    Icons.delete_outline,
+                    color: Colors.red,
+                  ),
+                  title: const Text('Eliminar foto'),
+                  onTap: () => Navigator.pop(ctx, 'remove'),
+                ),
+            ],
           ),
+        ),
+      ),
     );
     try {
       if (selection == 'gallery') await app.choosePhoto();
       if (selection == 'remove') await app.removePhoto();
     } catch (_) {
-      if (context.mounted)
+      if (context.mounted) {
         feedback(context, 'No se pudo actualizar la fotografía.');
+      }
     }
   }
 
@@ -103,23 +102,22 @@ class ProfileScreen extends StatelessWidget {
     final app = context.read<AppState>();
     final result = await showDialog<bool>(
       context: context,
-      builder:
-          (ctx) => AlertDialog(
-            title: const Text('Cerrar sesión'),
-            content: const Text(
-              'Tus favoritos y viajes se conservarán en este dispositivo.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancelar'),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Salir'),
-              ),
-            ],
+      builder: (ctx) => AlertDialog(
+        title: const Text('Cerrar sesión'),
+        content: const Text(
+          'Tus favoritos y viajes se conservarán en este dispositivo.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
           ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Salir'),
+          ),
+        ],
+      ),
     );
     if (result == true) {
       try {
@@ -134,10 +132,9 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
     final user = app.account!;
-    final image =
-        user.photo != null && File(user.photo!).existsSync()
-            ? FileImage(File(user.photo!))
-            : null;
+    final image = user.photo != null && File(user.photo!).existsSync()
+        ? FileImage(File(user.photo!))
+        : null;
     return Content(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -164,14 +161,13 @@ class ProfileScreen extends StatelessWidget {
                       radius: 45,
                       backgroundColor: const Color(0xFFBFE1D9),
                       backgroundImage: image,
-                      child:
-                          image == null
-                              ? const Icon(
-                                Icons.person_rounded,
-                                color: darkTeal,
-                                size: 45,
-                              )
-                              : null,
+                      child: image == null
+                          ? const Icon(
+                              Icons.person_rounded,
+                              color: darkTeal,
+                              size: 45,
+                            )
+                          : null,
                     ),
                     Positioned(
                       right: -5,
@@ -270,23 +266,21 @@ class ProfileScreen extends StatelessWidget {
                   subtitle: const Text(
                     'Los datos se guardan en el dispositivo.',
                   ),
-                  onTap:
-                      () => showDialog<void>(
-                        context: context,
-                        builder:
-                            (ctx) => AlertDialog(
-                              title: const Text('Privacidad'),
-                              content: const Text(
-                                'VIAJAMX es un proyecto académico. Las cuentas, fotos, viajes y favoritos se almacenan de forma local. No hay servidor ni sincronización. La aplicación abre Google Maps externamente si lo solicitas.',
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () => Navigator.pop(ctx),
-                                  child: const Text('Entendido'),
-                                ),
-                              ],
-                            ),
+                  onTap: () => showDialog<void>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: const Text('Privacidad'),
+                      content: const Text(
+                        'VIAJAMX es un proyecto académico. Las cuentas, fotos, viajes y favoritos se almacenan de forma local. No hay servidor ni sincronización. La aplicación abre Google Maps externamente si lo solicitas.',
                       ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          child: const Text('Entendido'),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -315,35 +309,36 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _stat(IconData icon, String value, String label) => Container(
-    padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(18),
-    ),
-    child: Row(
-      children: [
-        CircleAvatar(
-          backgroundColor: const Color(0xFFE2EFEB),
-          child: Icon(icon, color: teal),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
         ),
-        const SizedBox(width: 11),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                value,
-                style: const TextStyle(
-                  fontSize: 22,
-                  color: ink,
-                  fontWeight: FontWeight.w800,
-                ),
+        child: Row(
+          children: [
+            CircleAvatar(
+              backgroundColor: const Color(0xFFE2EFEB),
+              child: Icon(icon, color: teal),
+            ),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    value,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      color: ink,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(label,
+                      style: const TextStyle(fontSize: 12, color: muted)),
+                ],
               ),
-              Text(label, style: const TextStyle(fontSize: 12, color: muted)),
-            ],
-          ),
+            ),
+          ],
         ),
-      ],
-    ),
-  );
+      );
 }

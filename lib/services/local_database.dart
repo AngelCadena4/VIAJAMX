@@ -49,8 +49,9 @@ class LocalDatabase {
       where: 'email = ?',
       whereArgs: [normalized],
     );
-    if (rows.isNotEmpty)
+    if (rows.isNotEmpty) {
       throw const FormatException('Este correo ya está registrado.');
+    }
     final salt = _salt();
     final id = await database.insert('accounts', {
       'name': name.trim(),
@@ -108,10 +109,13 @@ class LocalDatabase {
   Future<void> setFavorite(int userId, String id, bool selected) async {
     final database = await db;
     if (selected) {
-      await database.insert('favorites', {
-        'user_id': userId,
-        'destination_id': id,
-      }, conflictAlgorithm: ConflictAlgorithm.ignore);
+      await database.insert(
+          'favorites',
+          {
+            'user_id': userId,
+            'destination_id': id,
+          },
+          conflictAlgorithm: ConflictAlgorithm.ignore);
     } else {
       await database.delete(
         'favorites',

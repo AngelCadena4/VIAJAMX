@@ -113,12 +113,12 @@ class Content extends StatelessWidget {
   final double maxWidth;
   @override
   Widget build(BuildContext context) => Align(
-    alignment: Alignment.topCenter,
-    child: ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: maxWidth),
-      child: SingleChildScrollView(padding: padding, child: child),
-    ),
-  );
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: SingleChildScrollView(padding: padding, child: child),
+        ),
+      );
 }
 
 class Brand extends StatelessWidget {
@@ -127,28 +127,28 @@ class Brand extends StatelessWidget {
   final double iconSize;
   @override
   Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: Image.asset(
-          'assets/branding/icon.png',
-          width: iconSize,
-          height: iconSize,
-        ),
-      ),
-      const SizedBox(width: 10),
-      Text(
-        'VIAJAMX',
-        style: TextStyle(
-          color: light ? Colors.white : ink,
-          fontSize: 23,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 1.1,
-        ),
-      ),
-    ],
-  );
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.asset(
+              'assets/branding/icon.png',
+              width: iconSize,
+              height: iconSize,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Text(
+            'VIAJAMX',
+            style: TextStyle(
+              color: light ? Colors.white : ink,
+              fontSize: 23,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.1,
+            ),
+          ),
+        ],
+      );
 }
 
 class SectionTitle extends StatelessWidget {
@@ -164,28 +164,30 @@ class SectionTitle extends StatelessWidget {
   final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: Theme.of(context).textTheme.titleLarge),
-            if (subtitle != null)
-              Text(subtitle!, style: Theme.of(context).textTheme.bodyMedium),
-          ],
-        ),
-      ),
-      if (action != null)
-        TextButton(
-          onPressed: onTap,
-          child: Text(
-            action!,
-            style: const TextStyle(fontWeight: FontWeight.w700, color: teal),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: Theme.of(context).textTheme.titleLarge),
+                if (subtitle != null)
+                  Text(subtitle!,
+                      style: Theme.of(context).textTheme.bodyMedium),
+              ],
+            ),
           ),
-        ),
-    ],
-  );
+          if (action != null)
+            TextButton(
+              onPressed: onTap,
+              child: Text(
+                action!,
+                style:
+                    const TextStyle(fontWeight: FontWeight.w700, color: teal),
+              ),
+            ),
+        ],
+      );
 }
 
 class DestinationPhoto extends StatelessWidget {
@@ -198,12 +200,11 @@ class DestinationPhoto extends StatelessWidget {
   final BoxFit fit;
   @override
   Widget build(BuildContext context) => Image.asset(
-    destination.asset,
-    fit: fit,
-    width: double.infinity,
-    height: double.infinity,
-    errorBuilder:
-        (_, __, ___) => Container(
+        destination.asset,
+        fit: fit,
+        width: double.infinity,
+        height: double.infinity,
+        errorBuilder: (_, __, ___) => Container(
           color: darkTeal,
           child: const Center(
             child: Icon(
@@ -213,7 +214,7 @@ class DestinationPhoto extends StatelessWidget {
             ),
           ),
         ),
-  );
+      );
 }
 
 void feedback(BuildContext context, String message) {
@@ -244,7 +245,7 @@ class FavoriteButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final selected = context.watch<AppState>().favorites.contains(id);
     return Material(
-      color: floating ? Colors.white.withOpacity(.94) : const Color(0xFFE7F0ED),
+      color: floating ? Colors.white.withAlpha(240) : const Color(0xFFE7F0ED),
       shape: const CircleBorder(),
       child: IconButton(
         tooltip: selected ? 'Quitar de favoritos' : 'Guardar en favoritos',
@@ -271,89 +272,89 @@ class DestinationCard extends StatelessWidget {
   final String? heroTag;
   @override
   Widget build(BuildContext context) => Material(
-    color: Colors.white,
-    borderRadius: BorderRadius.circular(22),
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                if (heroTag != null)
-                  Hero(tag: heroTag!, child: DestinationPhoto(destination))
-                else
-                  DestinationPhoto(destination),
-                Positioned(
-                  top: 9,
-                  right: 9,
-                  child: FavoriteButton(id: destination.id),
-                ),
-                Positioned(
-                  left: 10,
-                  bottom: 10,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(.94),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      destination.category,
-                      style: const TextStyle(
-                        color: ink,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 11, 12, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  destination.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: ink,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Row(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Stack(
+                  fit: StackFit.expand,
                   children: [
-                    const Icon(Icons.place_outlined, size: 14, color: teal),
-                    const SizedBox(width: 3),
-                    Expanded(
-                      child: Text(
-                        destination.state,
-                        style: const TextStyle(fontSize: 12, color: muted),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                    if (heroTag != null)
+                      Hero(tag: heroTag!, child: DestinationPhoto(destination))
+                    else
+                      DestinationPhoto(destination),
+                    Positioned(
+                      top: 9,
+                      right: 9,
+                      child: FavoriteButton(id: destination.id),
+                    ),
+                    Positioned(
+                      left: 10,
+                      bottom: 10,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withAlpha(240),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          destination.category,
+                          style: const TextStyle(
+                            color: ink,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ),
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 11, 12, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      destination.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: ink,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        const Icon(Icons.place_outlined, size: 14, color: teal),
+                        const SizedBox(width: 3),
+                        Expanded(
+                          child: Text(
+                            destination.state,
+                            style: const TextStyle(fontSize: 12, color: muted),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    ),
-  );
+        ),
+      );
 }
 
 class EmptyState extends StatelessWidget {
@@ -371,43 +372,43 @@ class EmptyState extends StatelessWidget {
   final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 42, horizontal: 14),
-    child: Column(
-      children: [
-        Container(
-          width: 85,
-          height: 85,
-          decoration: const BoxDecoration(
-            color: Color(0xFFE2EFEB),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(icon, color: teal, size: 37),
+        padding: const EdgeInsets.symmetric(vertical: 42, horizontal: 14),
+        child: Column(
+          children: [
+            Container(
+              width: 85,
+              height: 85,
+              decoration: const BoxDecoration(
+                color: Color(0xFFE2EFEB),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, color: teal, size: 37),
+            ),
+            const SizedBox(height: 18),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(message, textAlign: TextAlign.center),
+            if (action != null) ...[
+              const SizedBox(height: 20),
+              FilledButton(onPressed: onTap, child: Text(action!)),
+            ],
+          ],
         ),
-        const SizedBox(height: 18),
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-        const SizedBox(height: 8),
-        Text(message, textAlign: TextAlign.center),
-        if (action != null) ...[
-          const SizedBox(height: 20),
-          FilledButton(onPressed: onTap, child: Text(action!)),
-        ],
-      ],
-    ),
-  );
+      );
 }
 
 IconData categoryIcon(String category) => switch (category) {
-  'Playas' => Icons.beach_access_rounded,
-  'Ciudades' => Icons.location_city_rounded,
-  'Pueblos mágicos' => Icons.auto_awesome_rounded,
-  'Naturaleza' => Icons.forest_rounded,
-  'Cultura' => Icons.account_balance_rounded,
-  _ => Icons.explore_rounded,
-};
+      'Playas' => Icons.beach_access_rounded,
+      'Ciudades' => Icons.location_city_rounded,
+      'Pueblos mágicos' => Icons.auto_awesome_rounded,
+      'Naturaleza' => Icons.forest_rounded,
+      'Cultura' => Icons.account_balance_rounded,
+      _ => Icons.explore_rounded,
+    };
 String dateText(DateTime d) =>
     '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
 String money(double value) {
@@ -416,5 +417,5 @@ String money(double value) {
     RegExp(r'\B(?=(\d{3})+(?!\d))'),
     (m) => ',',
   );
-  return '\$${whole}.${raw.last} MXN';
+  return '\$$whole.${raw.last} MXN';
 }

@@ -89,8 +89,9 @@ class _PlannerScreenState extends State<PlannerScreen> {
         b <= 0 ||
         t == null ||
         t < 1 ||
-        chosen == null)
+        chosen == null) {
       return;
+    }
     FocusScope.of(context).unfocus();
     setState(() => busy = true);
     final app = context.read<AppState>();
@@ -131,38 +132,38 @@ class _PlannerScreenState extends State<PlannerScreen> {
       notes.text = t.notes;
     });
     final ctx = form.currentContext;
-    if (ctx != null)
+    if (ctx != null) {
       Scrollable.ensureVisible(
         ctx,
         duration: const Duration(milliseconds: 350),
         alignment: .05,
       );
+    }
   }
 
   Future<bool> confirmDelete(Trip t) async {
     final app = context.read<AppState>();
     final yes = await showDialog<bool>(
       context: context,
-      builder:
-          (ctx) => AlertDialog(
-            title: const Text('¿Eliminar viaje?'),
-            content: Text(
-              'Se eliminará tu plan para ${destinationById(t.destinationId).name}.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancelar'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(ctx, true),
-                child: const Text(
-                  'Eliminar',
-                  style: TextStyle(color: Colors.red),
-                ),
-              ),
-            ],
+      builder: (ctx) => AlertDialog(
+        title: const Text('¿Eliminar viaje?'),
+        content: Text(
+          'Se eliminará tu plan para ${destinationById(t.destinationId).name}.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
           ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text(
+              'Eliminar',
+              style: TextStyle(color: Colors.red),
+            ),
+          ),
+        ],
+      ),
     );
     if (yes != true || !mounted) return false;
     try {
@@ -179,43 +180,44 @@ class _PlannerScreenState extends State<PlannerScreen> {
   }
 
   Widget dateField(String label, DateTime? value, bool isStart) => InkWell(
-    onTap: () => pickDate(isStart),
-    borderRadius: BorderRadius.circular(15),
-    child: Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFE0E8E2)),
+        onTap: () => pickDate(isStart),
         borderRadius: BorderRadius.circular(15),
-        color: Colors.white,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            border: Border.all(color: const Color(0xFFE0E8E2)),
+            borderRadius: BorderRadius.circular(15),
+            color: Colors.white,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.calendar_today_outlined, color: teal, size: 16),
-              const SizedBox(width: 5),
-              Expanded(
-                child: Text(
-                  label,
-                  style: const TextStyle(color: muted, fontSize: 12),
+              Row(
+                children: [
+                  const Icon(Icons.calendar_today_outlined,
+                      color: teal, size: 16),
+                  const SizedBox(width: 5),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: const TextStyle(color: muted, fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                value == null ? 'Seleccionar' : dateText(value),
+                style: const TextStyle(
+                  color: ink,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            value == null ? 'Seleccionar' : dateText(value),
-            style: const TextStyle(
-              color: ink,
-              fontWeight: FontWeight.w700,
-              fontSize: 14,
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
+        ),
+      );
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
@@ -298,21 +300,20 @@ class _PlannerScreenState extends State<PlannerScreen> {
                       labelText: 'Destino',
                       prefixIcon: Icon(Icons.place_outlined),
                     ),
-                    items:
-                        destinations
-                            .map(
-                              (d) => DropdownMenuItem(
-                                value: d.id,
-                                child: Text(
-                                  d.name,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            )
-                            .toList(),
+                    items: destinations
+                        .map(
+                          (d) => DropdownMenuItem(
+                            value: d.id,
+                            child: Text(
+                              d.name,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        )
+                        .toList(),
                     onChanged: (v) => setState(() => chosen = v),
-                    validator:
-                        (v) => v == null ? 'Selecciona un destino.' : null,
+                    validator: (v) =>
+                        v == null ? 'Selecciona un destino.' : null,
                   ),
                   const SizedBox(height: 13),
                   Row(
@@ -371,17 +372,16 @@ class _PlannerScreenState extends State<PlannerScreen> {
                   const SizedBox(height: 8),
                   FilledButton.icon(
                     onPressed: busy ? null : save,
-                    icon:
-                        busy
-                            ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                            : const Icon(Icons.check_circle_outline),
+                    icon: busy
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Icon(Icons.check_circle_outline),
                     label: Text(
                       editId == null ? 'Guardar viaje' : 'Guardar cambios',
                     ),
@@ -491,17 +491,16 @@ class _PlannerScreenState extends State<PlannerScreen> {
                                   confirmDelete(t);
                                 }
                               },
-                              itemBuilder:
-                                  (_) => const [
-                                    PopupMenuItem(
-                                      value: 'edit',
-                                      child: Text('Editar'),
-                                    ),
-                                    PopupMenuItem(
-                                      value: 'delete',
-                                      child: Text('Eliminar'),
-                                    ),
-                                  ],
+                              itemBuilder: (_) => const [
+                                PopupMenuItem(
+                                  value: 'edit',
+                                  child: Text('Editar'),
+                                ),
+                                PopupMenuItem(
+                                  value: 'delete',
+                                  child: Text('Eliminar'),
+                                ),
+                              ],
                             ),
                           ],
                         ),

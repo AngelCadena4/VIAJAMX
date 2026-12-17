@@ -55,13 +55,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       user.photo != null && File(user.photo!).existsSync()
                           ? FileImage(File(user.photo!))
                           : null,
-                  child:
-                      user.photo == null || !File(user.photo!).existsSync()
-                          ? const Icon(
-                            Icons.person_outline_rounded,
-                            color: teal,
-                          )
-                          : null,
+                  child: user.photo == null || !File(user.photo!).existsSync()
+                      ? const Icon(
+                          Icons.person_outline_rounded,
+                          color: teal,
+                        )
+                      : null,
                 ),
               ),
             ],
@@ -264,62 +263,59 @@ class _HomeScreenState extends State<HomeScreen> {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              children:
-                  categories
-                      .skip(1)
-                      .map(
-                        (cat) => Padding(
-                          padding: const EdgeInsets.only(right: 10),
-                          child: InkWell(
-                            onTap: () => widget.onExplore(cat),
+              children: categories
+                  .skip(1)
+                  .map(
+                    (cat) => Padding(
+                      padding: const EdgeInsets.only(right: 10),
+                      child: InkWell(
+                        onTap: () => widget.onExplore(cat),
+                        borderRadius: BorderRadius.circular(18),
+                        child: Container(
+                          width: 95,
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 13,
+                            horizontal: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
                             borderRadius: BorderRadius.circular(18),
-                            child: Container(
-                              width: 95,
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 13,
-                                horizontal: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(18),
-                                border: Border.all(
-                                  color: const Color(0xFFE5EAE4),
-                                ),
-                              ),
-                              child: Column(
-                                children: [
-                                  CircleAvatar(
-                                    radius: 23,
-                                    backgroundColor:
-                                        cat == 'Playas'
-                                            ? const Color(0xFFFCEBD9)
-                                            : const Color(0xFFE1EEEA),
-                                    child: Icon(
-                                      categoryIcon(cat),
-                                      color:
-                                          cat == 'Playas'
-                                              ? const Color(0xFFB76C35)
-                                              : teal,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    cat,
-                                    maxLines: 2,
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
-                                      color: ink,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            border: Border.all(
+                              color: const Color(0xFFE5EAE4),
                             ),
                           ),
+                          child: Column(
+                            children: [
+                              CircleAvatar(
+                                radius: 23,
+                                backgroundColor: cat == 'Playas'
+                                    ? const Color(0xFFFCEBD9)
+                                    : const Color(0xFFE1EEEA),
+                                child: Icon(
+                                  categoryIcon(cat),
+                                  color: cat == 'Playas'
+                                      ? const Color(0xFFB76C35)
+                                      : teal,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                cat,
+                                maxLines: 2,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: ink,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      )
-                      .toList(),
+                      ),
+                    ),
+                  )
+                  .toList(),
             ),
           ),
           const SizedBox(height: 25),
@@ -330,27 +326,26 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 10),
           LayoutBuilder(
-            builder:
-                (context, c) => GridView.builder(
-                  padding: EdgeInsets.zero,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: c.maxWidth > 650 ? 3 : 2,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 12,
-                    childAspectRatio: .89,
-                  ),
-                  itemCount: destinations.length,
-                  itemBuilder: (context, i) {
-                    final d = destinations[i];
-                    return DestinationCard(
-                      destination: d,
-                      heroTag: 'home-${d.id}',
-                      onTap: () => widget.onDetail(d, 'home-${d.id}'),
-                    );
-                  },
-                ),
+            builder: (context, c) => GridView.builder(
+              padding: EdgeInsets.zero,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: c.maxWidth > 650 ? 3 : 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: .89,
+              ),
+              itemCount: destinations.length,
+              itemBuilder: (context, i) {
+                final d = destinations[i];
+                return DestinationCard(
+                  destination: d,
+                  heroTag: 'home-${d.id}',
+                  onTap: () => widget.onDetail(d, 'home-${d.id}'),
+                );
+              },
+            ),
           ),
           const SizedBox(height: 22),
           Container(

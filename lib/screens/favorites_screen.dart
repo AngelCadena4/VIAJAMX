@@ -45,26 +45,25 @@ class FavoritesScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             LayoutBuilder(
-              builder:
-                  (context, c) => GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: c.maxWidth > 650 ? 3 : 2,
-                      crossAxisSpacing: 12,
-                      mainAxisSpacing: 12,
-                      childAspectRatio: .84,
-                    ),
-                    itemCount: list.length,
-                    itemBuilder: (context, i) {
-                      final d = list[i];
-                      return DestinationCard(
-                        destination: d,
-                        heroTag: 'fav-${d.id}',
-                        onTap: () => onDetail(d, 'fav-${d.id}'),
-                      );
-                    },
-                  ),
+              builder: (context, c) => GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: c.maxWidth > 650 ? 3 : 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: .84,
+                ),
+                itemCount: list.length,
+                itemBuilder: (context, i) {
+                  final d = list[i];
+                  return DestinationCard(
+                    destination: d,
+                    heroTag: 'fav-${d.id}',
+                    onTap: () => onDetail(d, 'fav-${d.id}'),
+                  );
+                },
+              ),
             ),
           ],
         ],
